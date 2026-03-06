@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facet Dashboard — Ruwanpura Gems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #060810;
+      --surface: #0b0e1a;
+      --surface2: #101422;
+      --surface3: #141828;
+      --border: rgba(212,175,55,0.10);
+      --border-bright: rgba(212,175,55,0.28);
+      --gold: #d4af37;
+      --gold-light: #f0d060;
+      --sapphire: #3a7bd5;
+      --sapphire-light: #6aa3f5;
+      --ruby: #c0392b;
+      --emerald: #22c55e;
+      --spinel: #a855f7;
+      --text: #eef0f8;
+      --muted: #8891a4;
+      --dim: #4a5168;
+      --sidebar-w: 220px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      display: flex;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .sidebar-logo {
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sidebar-logo .gem-icon { font-size: 20px; }
+    .sidebar-logo .sub { font-size: 10px; color: var(--muted); font-family: 'Inter', sans-serif; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-top: 2px; }
+    .sidebar-section { padding: 16px 12px 8px; }
+    .sidebar-section-label { font-size: 10px; color: var(--dim); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; padding: 0 8px; margin-bottom: 4px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px; border-radius: 7px;
+      color: var(--muted); font-size: 13px; cursor: pointer;
+      transition: all 0.15s; margin-bottom: 2px;
+    }
+    .nav-item:hover { background: var(--surface2); color: var(--text); }
+    .nav-item.active { background: rgba(212,175,55,0.10); color: var(--gold); }
+    .nav-item .ni { font-size: 15px; width: 20px; text-align: center; }
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--dim);
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); display: inline-block; margin-right: 5px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .topbar {
+      height: 56px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      flex-shrink: 0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 16px; }
+    .topbar-title { font-size: 15px; font-weight: 600; }
+    .topbar-date { font-size: 12px; color: var(--muted); }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .live-badge {
+      font-size: 11px; font-family: 'JetBrains Mono', monospace;
+      color: var(--emerald); background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.2);
+      padding: 3px 8px; border-radius: 4px;
+    }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--sapphire));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #000;
+    }
+
+    /* ── CONTENT AREA ── */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px;
+    }
+    .content::-webkit-scrollbar { width: 4px; }
+    .content::-webkit-scrollbar-track { background: transparent; }
+    .content::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 2px; }
+
+    /* ── METRICS ROW ── */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      transition: border-color 0.2s;
+    }
+    .metric-card:hover { border-color: var(--border-bright); }
+    .metric-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; margin-bottom: 10px; }
+    .metric-val { font-size: 26px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--text); line-height: 1; }
+    .metric-val.gold { color: var(--gold); }
+    .metric-delta { font-size: 11px; margin-top: 6px; }
+    .metric-delta.up { color: var(--emerald); }
+    .metric-delta.down { color: var(--ruby); }
+    .metric-delta.neutral { color: var(--muted); }
+
+    /* ── CHARTS ROW ── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-title span { color: var(--text); }
+    .chart-wrap { height: 160px; position: relative; }
+
+    /* ── GEM LEGEND ── */
+    .gem-legend { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .gem-legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); justify-content: space-between; }
+    .gem-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .gem-legend-label { display: flex; align-items: center; gap: 8px; }
+    .gem-pct { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text); }
+
+    /* ── FILTERS ── */
+    .filters-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .filter-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .filter-group { display: flex; gap: 6px; }
+    .filter-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .filter-btn:hover { border-color: var(--border-bright); color: var(--text); }
+    .filter-btn.active { background: rgba(212,175,55,0.12); border-color: rgba(212,175,55,0.4); color: var(--gold); }
+    .search-box {
+      margin-left: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 12px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      width: 200px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-box:focus { border-color: var(--border-bright); }
+    .search-box::placeholder { color: var(--dim); }
+
+    /* ── TABLE ── */
+    .table-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .table-header-row {
+      display: grid;
+      grid-template-columns: 60px 1fr 90px 90px 80px 100px 90px;
+      padding: 10px 20px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--dim);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 600;
+    }
+    .table-row {
+      display: grid;
+      grid-template-columns: 60px 1fr 90px 90px 80px 100px 90px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      transition: background 0.12s;
+      cursor: pointer;
+    }
+    .table-row:last-child { border-bottom: none; }
+    .table-row:hover { background: var(--surface2); }
+    .stone-id { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+    .stone-name { font-size: 13px; font-weight: 500; }
+    .stone-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .gem-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .gem-sapphire { background: rgba(58,123,213,0.15); color: var(--sapphire-light); }
+    .gem-ruby { background: rgba(192,57,43,0.15); color: #e74c3c; }
+    .gem-emerald { background: rgba(34,197,94,0.12); color: var(--emerald); }
+    .gem-spinel { background: rgba(168,85,247,0.15); color: #c084fc; }
+    .gem-alexandrite { background: rgba(212,175,55,0.12); color: var(--gold); }
+    .price-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--gold); font-weight: 500; }
+    .weight-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text); }
+    .status-badge {
+      display: inline-block; padding: 3px 8px; border-radius: 5px;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+    }
+    .s-available { background: rgba(34,197,94,0.12); color: var(--emerald); border: 1px solid rgba(34,197,94,0.2); }
+    .s-reserved { background: rgba(212,175,55,0.12); color: var(--gold); border: 1px solid rgba(212,175,55,0.2); }
+    .s-sold { background: rgba(148,163,184,0.1); color: var(--muted); border: 1px solid rgba(148,163,184,0.15); }
+    .s-inshow { background: rgba(58,123,213,0.12); color: var(--sapphire-light); border: 1px solid rgba(58,123,213,0.2); }
+    .cert-badge {
+      font-size: 10px; color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .cert-badge.has-cert { color: var(--sapphire-light); }
+
+    /* ── BOTTOM ROW ── */
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .invoice-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .invoice-row:last-child { border-bottom: none; }
+    .invoice-id { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+    .invoice-client { font-weight: 500; }
+    .invoice-amount { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--gold); }
+    .invoice-status { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
+    .inv-paid { background: rgba(34,197,94,0.1); color: var(--emerald); }
+    .inv-pending { background: rgba(212,175,55,0.1); color: var(--gold); }
+    .inv-overdue { background: rgba(192,57,43,0.1); color: #e74c3c; }
+
+    .activity-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+    .activity-text { color: var(--text); line-height: 1.4; }
+    .activity-time { color: var(--dim); font-size: 11px; margin-top: 3px; }
+
+    /* ── EMPTY STATE ── */
+    .empty-state { text-align: center; padding: 48px; color: var(--muted); font-size: 13px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .metrics-row { grid-template-columns: repeat(2, 1fr); }
+      .charts-row { grid-template-columns: 1fr; }
+      .sidebar { width: 60px; }
+      .sidebar-logo .sub, .nav-item span:not(.ni), .sidebar-section-label, .sidebar-footer { display: none; }
+      .nav-item { justify-content: center; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .table-header-row, .table-row { grid-template-columns: 1fr 80px 90px 80px; }
+      .table-header-row > *:nth-child(1),
+      .table-header-row > *:nth-child(4),
+      .table-header-row > *:nth-child(7),
+      .table-row > *:nth-child(1),
+      .table-row > *:nth-child(4),
+      .table-row > *:nth-child(7) { display: none; }
+      .bottom-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <span class="gem-icon">💎</span>
+    <div>
+      Facet
+      <span class="sub">Ruwanpura Gems</span>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Overview</div>
+    <div class="nav-item active"><span class="ni">📊</span> <span>Dashboard</span></div>
+    <div class="nav-item"><span class="ni">💎</span> <span>Inventory</span></div>
+    <div class="nav-item"><span class="ni">🧾</span> <span>Invoices</span></div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Business</div>
+    <div class="nav-item"><span class="ni">👥</span> <span>Clients</span></div>
+    <div class="nav-item"><span class="ni">🤝</span> <span>Dealers</span></div>
+    <div class="nav-item"><span class="ni">📸</span> <span>Media</span></div>
+    <div class="nav-item"><span class="ni">📈</span> <span>Analytics</span></div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">System</div>
+    <div class="nav-item"><span class="ni">⚙️</span> <span>Settings</span></div>
+  </div>
+
+  <div class="sidebar-footer">
+    <span class="status-dot"></span> Safi is live
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-date" id="live-date"></div>
+    </div>
+    <div class="topbar-right">
+      <div class="live-badge">● LIVE</div>
+      <div class="avatar">FG</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- METRICS -->
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-label">Total Inventory</div>
+        <div class="metric-val">147</div>
+        <div class="metric-delta up">↑ 12 added this week</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Revenue MTD</div>
+        <div class="metric-val gold">$218K</div>
+        <div class="metric-delta up">↑ 24% vs last month</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Pending Invoices</div>
+        <div class="metric-val gold">$64K</div>
+        <div class="metric-delta down">5 outstanding</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Active Clients</div>
+        <div class="metric-val">38</div>
+        <div class="metric-delta up">↑ 3 new this month</div>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts-row">
+      <div class="card">
+        <div class="card-title"><span>Revenue — Last 6 Months</span></div>
+        <div class="chart-wrap">
+          <canvas id="revenueChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Stock by Gem Type</span></div>
+        <div class="chart-wrap" style="height:130px;">
+          <canvas id="gemChart"></canvas>
+        </div>
+        <div class="gem-legend">
+          <div class="gem-legend-item">
+            <div class="gem-legend-label"><div class="gem-dot" style="background:#3a7bd5"></div> Sapphire</div>
+            <div class="gem-pct">62 · 42%</div>
+          </div>
+          <div class="gem-legend-item">
+            <div class="gem-legend-label"><div class="gem-dot" style="background:#c0392b"></div> Ruby</div>
+            <div class="gem-pct">31 · 21%</div>
+          </div>
+          <div class="gem-legend-item">
+            <div class="gem-legend-label"><div class="gem-dot" style="background:#22c55e"></div> Emerald</div>
+            <div class="gem-pct">24 · 16%</div>
+          </div>
+          <div class="gem-legend-item">
+            <div class="gem-legend-label"><div class="gem-dot" style="background:#a855f7"></div> Spinel</div>
+            <div class="gem-pct">22 · 15%</div>
+          </div>
+          <div class="gem-legend-item">
+            <div class="gem-legend-label"><div class="gem-dot" style="background:#d4af37"></div> Other</div>
+            <div class="gem-pct">8 · 5%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVENTORY TABLE -->
+    <div class="card-title" style="margin-bottom:10px;"><span>Inventory</span></div>
+    <div class="filters-row">
+      <span class="filter-label">Status</span>
+      <div class="filter-group" id="status-filters">
+        <button class="filter-btn active" data-filter="all">All (147)</button>
+        <button class="filter-btn" data-filter="available">Available (89)</button>
+        <button class="filter-btn" data-filter="reserved">Reserved (24)</button>
+        <button class="filter-btn" data-filter="inshow">In Show (18)</button>
+        <button class="filter-btn" data-filter="sold">Sold (16)</button>
+      </div>
+      <input type="text" class="search-box" id="search-box" placeholder="Search stone, origin, cert…" />
+    </div>
+
+    <div class="table-card">
+      <div class="table-header-row">
+        <div>ID</div>
+        <div>Stone</div>
+        <div>Type</div>
+        <div>Weight</div>
+        <div>Origin</div>
+        <div>Price (USD)</div>
+        <div>Status</div>
+      </div>
+      <div id="table-body"></div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="bottom-row">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:14px;"><span>Recent Invoices</span></div>
+        <div class="invoice-row">
+          <div>
+            <div class="invoice-id">INV-2026-031</div>
+            <div class="invoice-client">Al Mansoori Jewellers, Dubai</div>
+          </div>
+          <div style="text-align:right">
+            <div class="invoice-amount">$52,400</div>
+            <span class="invoice-status inv-paid">Paid</span>
+          </div>
+        </div>
+        <div class="invoice-row">
+          <div>
+            <div class="invoice-id">INV-2026-030</div>
+            <div class="invoice-client">Hiroshi Yamamoto, Tokyo</div>
+          </div>
+          <div style="text-align:right">
+            <div class="invoice-amount">$29,000</div>
+            <span class="invoice-status inv-pending">Pending</span>
+          </div>
+        </div>
+        <div class="invoice-row">
+          <div>
+            <div class="invoice-id">INV-2026-029</div>
+            <div class="invoice-client">Goldschmidt & Sons, Antwerp</div>
+          </div>
+          <div style="text-align:right">
+            <div class="invoice-amount">$87,200</div>
+            <span class="invoice-status inv-paid">Paid</span>
+          </div>
+        </div>
+        <div class="invoice-row">
+          <div>
+            <div class="invoice-id">INV-2026-028</div>
+            <div class="invoice-client">Ravi Shankar Exports, Mumbai</div>
+          </div>
+          <div style="text-align:right">
+            <div class="invoice-amount">$18,600</div>
+            <span class="invoice-status inv-overdue">Overdue</span>
+          </div>
+        </div>
+        <div class="invoice-row">
+          <div>
+            <div class="invoice-id">INV-2026-027</div>
+            <div class="invoice-client">Maison Bertrand, Paris</div>
+          </div>
+          <div style="text-align:right">
+            <div class="invoice-amount">$44,800</div>
+            <span class="invoice-status inv-pending">Pending</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:14px;"><span>Recent Activity</span></div>
+        <div class="activity-item">
+          <div class="activity-icon" style="background:rgba(34,197,94,0.1)">✅</div>
+          <div>
+            <div class="activity-text"><strong>Invoice paid</strong> — Al Mansoori, $52,400 received</div>
+            <div class="activity-time">2 hours ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon" style="background:rgba(212,175,55,0.1)">💎</div>
+          <div>
+            <div class="activity-text"><strong>Stone reserved</strong> — RG-089 Ceylon Sapphire 4.12ct reserved by Hiroshi</div>
+            <div class="activity-time">5 hours ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon" style="background:rgba(58,123,213,0.1)">📸</div>
+          <div>
+            <div class="activity-text"><strong>Photos uploaded</strong> — 6 images added for RG-104 (Burma Ruby)</div>
+            <div class="activity-time">Yesterday, 3:14pm</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon" style="background:rgba(168,85,247,0.1)">📦</div>
+          <div>
+            <div class="activity-text"><strong>New stones added</strong> — 12 Mahenge Spinels catalogued from Bangkok show</div>
+            <div class="activity-time">Yesterday, 11:40am</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon" style="background:rgba(192,57,43,0.1)">🧾</div>
+          <div>
+            <div class="activity-text"><strong>Invoice sent</strong> — INV-2026-031 emailed to Al Mansoori</div>
+            <div class="activity-time">2 days ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+// ── MOCK DATA ──
+const stones = [
+  { id:'RG-001', name:'Ceylon Blue Sapphire', sub:'Unheated · GRS Certified', type:'sapphire', weight:4.12, origin:'Sri Lanka', price:52000, status:'reserved', cert:'GRS' },
+  { id:'RG-002', name:'Burma Ruby', sub:'No Heat · Pigeon Blood', type:'ruby', weight:2.20, origin:'Myanmar', price:38400, status:'available', cert:'Gübelin' },
+  { id:'RG-003', name:'Colombian Emerald', sub:'Minor Oil · Vivid Green', type:'emerald', weight:3.70, origin:'Colombia', price:29000, status:'sold', cert:'GIA' },
+  { id:'RG-004', name:'Mahenge Spinel', sub:'Red · Unheated', type:'spinel', weight:1.85, origin:'Tanzania', price:14200, status:'available', cert:'' },
+  { id:'RG-005', name:'Kashmir Sapphire', sub:'Unheated · Royal Blue', type:'sapphire', weight:3.04, origin:'Kashmir', price:96000, status:'available', cert:'Gübelin' },
+  { id:'RG-006', name:'Mozambique Ruby', sub:'Heated · Vivid Red', type:'ruby', weight:4.55, origin:'Mozambique', price:31600, status:'inshow', cert:'GRS' },
+  { id:'RG-007', name:'Zambian Emerald', sub:'No Oil · Deep Green', type:'emerald', weight:2.88, origin:'Zambia', price:22400, status:'available', cert:'GIA' },
+  { id:'RG-008', name:'Burmese Spinel', sub:'Cobalt Blue · Unheated', type:'spinel', weight:2.10, origin:'Myanmar', price:34500, status:'reserved', cert:'AGL' },
+  { id:'RG-009', name:'Ceylon Padparadscha', sub:'Unheated · Lotus Pink', type:'sapphire', weight:1.96, origin:'Sri Lanka', price:68000, status:'available', cert:'Gübelin' },
+  { id:'RG-010', name:'Thai Ruby', sub:'Heated · Deep Red', type:'ruby', weight:5.22, origin:'Thailand', price:18900, status:'available', cert:'' },
+  { id:'RG-011', name:'Montana Sapphire', sub:'Parti · Unheated', type:'sapphire', weight:2.34, origin:'USA', price:8400, status:'inshow', cert:'AGL' },
+  { id:'RG-012', name:'Zambian Amethyst', sub:'AAA Grade · Deep Purple', type:'alexandrite', weight:6.80, origin:'Zambia', price:3200, status:'available', cert:'' },
+  { id:'RG-013', name:'Ceylon Yellow Sapphire', sub:'Unheated · Vivid Yellow', type:'sapphire', weight:3.42, origin:'Sri Lanka', price:21600, status:'sold', cert:'GRS' },
+  { id:'RG-014', name:'Burmese Peridot Spinel', sub:'Pale Green · Unheated', type:'spinel', weight:3.15, origin:'Myanmar', price:9800, status:'available', cert:'' },
+  { id:'RG-015', name:'Vietnamese Ruby', sub:'Heated · Pinkish Red', type:'ruby', weight:1.68, origin:'Vietnam', price:11200, status:'inshow', cert:'GIA' },
+  { id:'RG-016', name:'Ceylon Star Sapphire', sub:'6-Ray Star · Blue', type:'sapphire', weight:8.90, origin:'Sri Lanka', price:44000, status:'available', cert:'AGL' },
+  { id:'RG-017', name:'Colombian Trapiche', sub:'Rare Formation · Emerald', type:'emerald', weight:2.05, origin:'Colombia', price:36000, status:'reserved', cert:'Gübelin' },
+  { id:'RG-018', name:'Winza Ruby', sub:'Tanzania · Heated', type:'ruby', weight:3.44, origin:'Tanzania', price:16800, status:'available', cert:'' },
+  { id:'RG-019', name:'Madagascar Sapphire', sub:'Heated · Royal Blue', type:'sapphire', weight:5.60, origin:'Madagascar', price:19400, status:'sold', cert:'GIA' },
+  { id:'RG-020', name:'Tanzania Spinel', sub:'Mahenge · Pink', type:'spinel', weight:2.44, origin:'Tanzania', price:17600, status:'available', cert:'GRS' },
+];
+
+// ── RENDER TABLE ──
+function statusBadge(s) {
+  const map = { available:'s-available', reserved:'s-reserved', sold:'s-sold', inshow:'s-inshow' };
+  const labels = { available:'Available', reserved:'Reserved', sold:'Sold', inshow:'In Show' };
+  return `<span class="status-badge ${map[s]}">${labels[s]}</span>`;
+}
+function gemBadge(t) {
+  const labels = { sapphire:'Sapphire', ruby:'Ruby', emerald:'Emerald', spinel:'Spinel', alexandrite:'Other' };
+  return `<span class="gem-badge gem-${t}">${labels[t]||t}</span>`;
+}
+function renderTable(data) {
+  const body = document.getElementById('table-body');
+  if (!data.length) {
+    body.innerHTML = '<div class="empty-state">No stones match your filters.</div>';
+    return;
+  }
+  body.innerHTML = data.map(s => `
+    <div class="table-row">
+      <div class="stone-id">${s.id}</div>
+      <div>
+        <div class="stone-name">${s.name}</div>
+        <div class="stone-sub">${s.sub}</div>
+      </div>
+      <div>${gemBadge(s.type)}</div>
+      <div class="weight-val">${s.weight}ct</div>
+      <div style="font-size:12px;color:var(--muted)">${s.origin}</div>
+      <div class="price-val">$${s.price.toLocaleString()}</div>
+      <div>${statusBadge(s.status)}</div>
+    </div>
+  `).join('');
+}
+
+// ── FILTERS ──
+let activeFilter = 'all';
+let searchTerm = '';
+
+function applyFilters() {
+  let data = stones;
+  if (activeFilter !== 'all') data = data.filter(s => s.status === activeFilter);
+  if (searchTerm) {
+    const q = searchTerm.toLowerCase();
+    data = data.filter(s =>
+      s.name.toLowerCase().includes(q) ||
+      s.origin.toLowerCase().includes(q) ||
+      s.cert.toLowerCase().includes(q) ||
+      s.id.toLowerCase().includes(q)
+    );
+  }
+  renderTable(data);
+}
+
+document.getElementById('status-filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('#status-filters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = btn.dataset.filter;
+  applyFilters();
+});
+
+document.getElementById('search-box').addEventListener('input', e => {
+  searchTerm = e.target.value;
+  applyFilters();
+});
+
+renderTable(stones);
+
+// ── LIVE DATE ──
+function updateDate() {
+  const now = new Date();
+  document.getElementById('live-date').textContent = now.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+}
+updateDate();
+
+// ── CHARTS ──
+Chart.defaults.color = '#8891a4';
+Chart.defaults.font.family = 'Inter';
+
+// Revenue Chart
+new Chart(document.getElementById('revenueChart'), {
+  type: 'bar',
+  data: {
+    labels: ['OCT', 'NOV', 'DEC', 'JAN', 'FEB', 'MAR'],
+    datasets: [{
+      data: [142000, 168000, 124000, 195000, 176000, 218000],
+      backgroundColor: (ctx) => {
+        const i = ctx.dataIndex;
+        return i === 5 ? 'rgba(212,175,55,0.85)' : 'rgba(212,175,55,0.25)';
+      },
+      borderColor: 'rgba(212,175,55,0.6)',
+      borderWidth: 1,
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: {
+      callbacks: { label: ctx => ' $' + ctx.parsed.y.toLocaleString() }
+    }},
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { font: { size: 10 } } },
+      y: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: { font: { size: 10 }, callback: v => '$' + (v/1000) + 'K' }
+      }
+    }
+  }
+});
+
+// Gem Donut
+new Chart(document.getElementById('gemChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Sapphire', 'Ruby', 'Emerald', 'Spinel', 'Other'],
+    datasets: [{
+      data: [62, 31, 24, 22, 8],
+      backgroundColor: ['#3a7bd5','#c0392b','#22c55e','#a855f7','#d4af37'],
+      borderColor: '#0b0e1a',
+      borderWidth: 3,
+      hoverOffset: 4,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '68%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} stones` } }
+    }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuwanpuraX — Your Gem Business, Fully Automated</title>
+  <meta name="description" content="The AI operating system built exclusively for Ruwanpura Gems. Inventory, invoicing, dealer networks, and client CRM — all in WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060810;
+      --surface: #0b0e1a;
+      --surface2: #101422;
+      --border: rgba(212,175,55,0.12);
+      --border-bright: rgba(212,175,55,0.35);
+      --gold: #d4af37;
+      --gold-light: #f0d060;
+      --sapphire: #3a7bd5;
+      --sapphire-light: #6aa3f5;
+      --ruby: #c0392b;
+      --text: #eef0f8;
+      --muted: #8891a4;
+      --dim: #4a5168;
+    }
+    *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+      height: 64px;
+      background: rgba(6,8,16,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 600; letter-spacing: 0.04em;
+    }
+    .nav-logo .gem-icon { font-size: 22px; }
+    .nav-logo span { color: var(--gold); }
+    .nav-logo small {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px; font-weight: 400;
+      color: var(--muted); letter-spacing: 0.12em;
+      text-transform: uppercase; margin-left: 8px;
+      border-left: 1px solid var(--dim); padding-left: 8px;
+    }
+    .nav-cta {
+      background: var(--gold); color: #000;
+      padding: 8px 20px; border-radius: 6px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 24px 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(212,175,55,0.06) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 40% at 20% 80%, rgba(58,123,213,0.06) 0%, transparent 60%),
+                  radial-gradient(ellipse 50% 40% at 80% 60%, rgba(192,57,43,0.04) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(212,175,55,0.08); border: 1px solid var(--border-bright);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+      color: var(--gold); text-transform: uppercase;
+      margin-bottom: 32px; position: relative; z-index: 1;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 7vw, 88px); font-weight: 600; line-height: 1.08;
+      letter-spacing: -0.01em; position: relative; z-index: 1;
+      max-width: 900px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); font-weight: 300;
+      max-width: 600px; margin: 24px auto 0;
+      position: relative; z-index: 1; line-height: 1.7;
+    }
+    .hero-ctas {
+      display: flex; gap: 14px; margin-top: 40px;
+      flex-wrap: wrap; justify-content: center;
+      position: relative; z-index: 1;
+    }
+    .btn-primary {
+      background: var(--gold); color: #000;
+      padding: 14px 32px; border-radius: 8px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(212,175,55,0.3); }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      padding: 14px 32px; border-radius: 8px; border: 1px solid var(--border-bright);
+      font-size: 15px; font-weight: 500; text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); background: rgba(212,175,55,0.06); }
+
+    /* Gem SVG hero */
+    .hero-gem-wrap {
+      position: relative; z-index: 1;
+      margin: 48px auto 0;
+      width: 120px; height: 120px;
+    }
+    .hero-gem-wrap svg { width: 100%; height: 100%; }
+    @keyframes gemPulse {
+      0%,100% { filter: drop-shadow(0 0 16px rgba(212,175,55,0.4)); }
+      50% { filter: drop-shadow(0 0 40px rgba(212,175,55,0.8)); }
+    }
+    .hero-gem-wrap svg { animation: gemPulse 3s ease-in-out infinite; }
+
+    /* ─── SAFI INTRO ─── */
+    .safi-section {
+      padding: 80px 24px;
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .safi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-radius: 20px; padding: 40px;
+      position: relative; overflow: hidden;
+    }
+    .safi-card::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .safi-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #8a6000 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; margin-bottom: 20px;
+      box-shadow: 0 0 32px rgba(212,175,55,0.3);
+    }
+    .safi-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 600; color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .safi-title {
+      font-size: 12px; color: var(--muted); letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .safi-desc {
+      font-size: 15px; color: var(--muted); line-height: 1.75;
+    }
+    .safi-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 48px); font-weight: 600; line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .safi-text h2 span { color: var(--gold); }
+    .safi-text p { color: var(--muted); font-size: 16px; line-height: 1.75; margin-bottom: 16px; }
+    .safi-capabilities {
+      display: flex; flex-direction: column; gap: 10px; margin-top: 24px;
+    }
+    .safi-cap {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px; border-radius: 10px;
+      background: rgba(212,175,55,0.05); border: 1px solid var(--border);
+      font-size: 14px; color: var(--muted);
+    }
+    .safi-cap .cap-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .safi-cap strong { color: var(--text); display: block; margin-bottom: 2px; font-size: 14px; }
+
+    /* ─── PROBLEM ─── */
+    .section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 52px); font-weight: 600; line-height: 1.15;
+      margin-bottom: 16px; max-width: 700px;
+    }
+    .section-title span { color: var(--gold); }
+    .section-sub { color: var(--muted); font-size: 16px; max-width: 560px; line-height: 1.7; margin-bottom: 48px; }
+    .pain-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+    }
+    .pain-card {
+      background: var(--surface); border: 1px solid rgba(192,57,43,0.2);
+      border-radius: 14px; padding: 24px;
+      position: relative;
+    }
+    .pain-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+    .pain-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+    .pain-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .pain-strike {
+      display: inline-block;
+      color: #c0392b; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 8px; background: rgba(192,57,43,0.1);
+      padding: 2px 8px; border-radius: 4px;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .hiw-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px;
+    }
+    .hiw-step {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px 24px; text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .hiw-step:hover { border-color: var(--border-bright); transform: translateY(-4px); }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(212,175,55,0.1); border: 1px solid var(--border-bright);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 500;
+      color: var(--gold); margin: 0 auto 20px;
+    }
+    .hiw-step h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+    .hiw-step p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ─── PHONE MOCKUP SECTION ─── */
+    .mockup-section {
+      padding: 80px 24px;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--surface) 50%, var(--bg) 100%);
+    }
+    .mockup-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin: 40px 0 48px;
+    }
+    .mockup-tab {
+      padding: 8px 18px; border-radius: 100px; border: 1px solid var(--border);
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      background: transparent; color: var(--muted); transition: all 0.2s;
+    }
+    .mockup-tab.active, .mockup-tab:hover {
+      border-color: var(--gold); color: var(--gold);
+      background: rgba(212,175,55,0.08);
+    }
+    .mockup-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    .phone-wrap {
+      display: flex; justify-content: center;
+    }
+    .phone {
+      width: 300px; height: 600px;
+      background: #111;
+      border-radius: 40px;
+      border: 2px solid rgba(255,255,255,0.1);
+      overflow: hidden; position: relative;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05);
+    }
+    .phone-notch {
+      width: 100px; height: 28px;
+      background: #111;
+      border-radius: 0 0 20px 20px;
+      margin: 0 auto;
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      z-index: 10;
+    }
+    .phone-screen {
+      width: 100%; height: 100%;
+      background: #0d1117; display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .wa-header {
+      background: #1f2c34; padding: 12px 16px 10px;
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+      padding-top: 36px;
+    }
+    .wa-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #7a5200 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .wa-name { font-size: 14px; font-weight: 600; color: #e9edef; }
+    .wa-status { font-size: 11px; color: #8696a0; }
+    .wa-messages {
+      flex: 1; padding: 12px 10px; display: flex;
+      flex-direction: column; gap: 6px; overflow: hidden;
+      background: #0b141a;
+    }
+    .wa-msg {
+      max-width: 85%; font-size: 12px; line-height: 1.5;
+      padding: 7px 10px 5px; border-radius: 8px; position: relative;
+    }
+    .wa-msg .wa-time { font-size: 9px; color: #8696a0; float: right; margin: 2px 0 0 8px; }
+    .wa-msg.user {
+      background: #005c4b; align-self: flex-end; border-radius: 8px 8px 2px 8px;
+      color: #e9edef;
+    }
+    .wa-msg.safi {
+      background: #202c33; align-self: flex-start; border-radius: 8px 8px 8px 2px;
+      color: #e9edef;
+    }
+    .wa-msg.safi strong { color: var(--gold-light); font-size: 11px; display: block; margin-bottom: 3px; }
+    .wa-input {
+      background: #1f2c34; padding: 8px 12px;
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .wa-input-box {
+      flex: 1; background: #2a3942; border-radius: 20px;
+      padding: 8px 14px; font-size: 12px; color: #8696a0;
+    }
+    .mockup-features { padding: 20px 0; }
+    .mockup-features h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px; font-weight: 600; margin-bottom: 8px;
+    }
+    .mockup-features h3 span { color: var(--gold); }
+    .mockup-features > p { color: var(--muted); font-size: 15px; line-height: 1.7; margin-bottom: 24px; }
+    .feature-list { display: flex; flex-direction: column; gap: 14px; }
+    .feature-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px 16px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px;
+      transition: border-color 0.2s;
+    }
+    .feature-item:hover { border-color: var(--border-bright); }
+    .fi-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(212,175,55,0.1); display: flex; align-items: center;
+      justify-content: center; font-size: 18px; flex-shrink: 0;
+    }
+    .fi-text h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    .fi-text p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* ─── DASHBOARD SECTION ─── */
+    .dashboard-section {
+      padding: 80px 24px;
+    }
+    .dash-frame {
+      max-width: 1000px; margin: 40px auto 0;
+      background: var(--surface); border: 1px solid var(--border-bright);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+    }
+    .dash-topbar {
+      background: var(--surface2); padding: 12px 20px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dash-dots { display: flex; gap: 6px; }
+    .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dash-dot.red { background: #ff5f57; }
+    .dash-dot.yellow { background: #febc2e; }
+    .dash-dot.green { background: #28c840; }
+    .dash-url {
+      flex: 1; background: rgba(255,255,255,0.04); border-radius: 6px;
+      padding: 5px 12px; font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; color: var(--muted);
+    }
+    .dash-body { display: grid; grid-template-columns: 200px 1fr; min-height: 400px; }
+    .dash-sidebar {
+      background: rgba(0,0,0,0.3); border-right: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .dash-nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 18px; font-size: 13px; color: var(--muted); cursor: pointer;
+    }
+    .dash-nav-item.active { color: var(--gold); background: rgba(212,175,55,0.08); }
+    .dash-nav-item .nav-icon { font-size: 16px; }
+    .dash-main { padding: 20px; }
+    .dash-metrics { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
+    .dash-metric {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .dash-metric .metric-label { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+    .dash-metric .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px; font-weight: 500; color: var(--text); margin-bottom: 2px;
+    }
+    .dash-metric .metric-delta { font-size: 11px; color: #22c55e; }
+    .dash-metric .metric-delta.down { color: #ef4444; }
+    .dash-charts { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; }
+    .dash-chart-card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px;
+    }
+    .dash-chart-card h4 { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 80px; }
+    .bar {
+      flex: 1; border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, var(--gold) 0%, rgba(212,175,55,0.3) 100%);
+      transition: opacity 0.2s;
+    }
+    .bar:hover { opacity: 0.85; }
+    .bar-labels { display: flex; gap: 6px; }
+    .bar-label { flex: 1; font-size: 9px; color: var(--dim); text-align: center; font-family: 'JetBrains Mono', monospace; }
+    .gem-donut-wrap { display: flex; align-items: center; gap: 12px; }
+    .gem-legend { display: flex; flex-direction: column; gap: 6px; }
+    .gem-legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+    .gem-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dash-table { margin-top: 12px; }
+    .dash-table-head { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .dash-table-head span { font-size: 10px; color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; }
+    .dash-table-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 8px; padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 12px; color: var(--muted); }
+    .dash-table-row:hover { background: rgba(255,255,255,0.02); }
+    .stone-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 500; }
+    .stone-sapphire { background: rgba(58,123,213,0.2); color: #6aa3f5; }
+    .stone-ruby { background: rgba(192,57,43,0.2); color: #e07070; }
+    .stone-emerald { background: rgba(34,197,94,0.15); color: #4ade80; }
+    .stone-spinel { background: rgba(168,85,247,0.2); color: #c084fc; }
+    .status-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 500; }
+    .status-avail { background: rgba(34,197,94,0.1); color: #4ade80; }
+    .status-reserved { background: rgba(251,191,36,0.1); color: #fbbf24; }
+    .status-sold { background: rgba(239,68,68,0.1); color: #f87171; }
+
+    /* ─── INFOGRAPHIC SECTION ─── */
+    .infographic-section { padding: 80px 24px; background: var(--surface); }
+    .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
+    .info-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px 24px; text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .info-card:hover { border-color: var(--border-bright); transform: translateY(-4px); }
+    .info-stat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 52px; font-weight: 500; line-height: 1;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 8px;
+    }
+    .info-label { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .flow-section { padding: 60px 24px 0; }
+    .flow-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--muted); text-align: center; margin-bottom: 32px; }
+    .flow {
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 0; max-width: 900px; margin: 0 auto;
+    }
+    .flow-step {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      flex: 1; min-width: 140px; padding: 0 8px;
+    }
+    .flow-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: rgba(212,175,55,0.08); border: 1px solid var(--border-bright);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .flow-step-name { font-size: 13px; font-weight: 500; color: var(--text); text-align: center; }
+    .flow-step-desc { font-size: 11px; color: var(--dim); text-align: center; }
+    .flow-arrow { color: var(--gold); font-size: 22px; margin: 0 4px; margin-bottom: 28px; flex-shrink: 0; }
+
+    /* ─── FEATURES FULL ─── */
+    .features-full { padding: 80px 24px; }
+    .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 48px; }
+    .feat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px 24px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .feat-card:hover { border-color: var(--border-bright); transform: translateY(-3px); }
+    .feat-icon { font-size: 32px; margin-bottom: 16px; display: block; }
+    .feat-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+    .feat-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .feat-pill {
+      display: inline-block; margin-top: 12px;
+      background: rgba(212,175,55,0.08); color: var(--gold);
+      padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500;
+    }
+
+    /* ─── PRICING ─── */
+    .pricing-section { padding: 80px 24px; background: var(--surface); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 48px; }
+    .price-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 36px 28px;
+      position: relative; transition: transform 0.3s, border-color 0.3s;
+    }
+    .price-card:hover { transform: translateY(-4px); }
+    .price-card.featured {
+      border-color: var(--gold); background: linear-gradient(160deg, #0f1120, #08090e);
+    }
+    .price-card.featured::before {
+      content: 'RECOMMENDED';
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: #000;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      padding: 3px 12px; border-radius: 20px; white-space: nowrap;
+    }
+    .price-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 600; margin-bottom: 4px;
+    }
+    .price-desc { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .price-amount {
+      margin-bottom: 8px;
+    }
+    .price-amount .currency {
+      font-size: 20px; font-weight: 500; color: var(--gold);
+      vertical-align: top; margin-top: 6px; display: inline-block;
+    }
+    .price-amount .amount {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 52px; font-weight: 500; color: var(--text); line-height: 1;
+    }
+    .price-amount .period { font-size: 14px; color: var(--muted); }
+    .price-seats { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+    .price-seats strong { color: var(--gold); }
+    .price-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+    .price-features { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .pf-item { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--muted); }
+    .pf-check { color: var(--gold); font-size: 14px; flex-shrink: 0; }
+    .price-cta {
+      display: block; text-align: center;
+      padding: 13px; border-radius: 10px; text-decoration: none;
+      font-size: 14px; font-weight: 600; transition: all 0.2s;
+    }
+    .price-cta.gold { background: var(--gold); color: #000; }
+    .price-cta.gold:hover { box-shadow: 0 8px 24px rgba(212,175,55,0.3); }
+    .price-cta.outline {
+      border: 1px solid var(--border-bright); color: var(--text);
+    }
+    .price-cta.outline:hover { border-color: var(--gold); color: var(--gold); }
+    .setup-note {
+      text-align: center; margin-top: 32px;
+      font-size: 13px; color: var(--dim);
+    }
+    .setup-note strong { color: var(--muted); }
+
+    /* ─── CTA FINAL ─── */
+    .final-cta {
+      padding: 100px 24px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 5vw, 64px); font-weight: 600;
+      line-height: 1.1; max-width: 700px; margin: 0 auto 16px;
+      position: relative;
+    }
+    .final-cta h2 em { font-style: italic; color: var(--gold); }
+    .final-cta p { color: var(--muted); font-size: 16px; max-width: 500px; margin: 0 auto 40px; position: relative; }
+    .final-cta .btn-primary { position: relative; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 600; color: var(--gold);
+    }
+    footer p { font-size: 12px; color: var(--dim); }
+    .powered {
+      font-size: 11px; color: var(--dim);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .powered span { color: var(--muted); }
+
+    /* ─── MARQUEE ─── */
+    .marquee-wrap { overflow: hidden; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
+    .marquee-track { display: flex; gap: 0; animation: marqueeScroll 30s linear infinite; white-space: nowrap; }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0 32px; font-size: 12px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--dim);
+    }
+    .marquee-gem { font-size: 16px; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width: 900px) {
+      nav { padding: 0 20px; }
+      .safi-section { grid-template-columns: 1fr; gap: 32px; }
+      .hiw-grid { grid-template-columns: 1fr; }
+      .mockup-grid { grid-template-columns: 1fr; }
+      .phone-wrap { order: -1; }
+      .dash-body { grid-template-columns: 1fr; }
+      .dash-sidebar { display: none; }
+      .dash-metrics { grid-template-columns: repeat(2,1fr); }
+      .dash-charts { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: repeat(2,1fr); }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    @media(max-width: 600px) {
+      nav small { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .flow { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); margin: 0; margin-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="gem-icon">💎</span>
+    <span>RuwanpuraX</span>
+    <small>Powered by Friday AI</small>
+  </div>
+  <a href="#pricing" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- MARQUEE -->
+<div style="padding-top:64px;">
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marquee">
+      <span class="marquee-item"><span class="marquee-gem">💎</span> Unheated Blue Sapphires</span>
+      <span class="marquee-item"><span class="marquee-gem">🔴</span> Burma Ruby</span>
+      <span class="marquee-item"><span class="marquee-gem">💚</span> Colombian Emerald</span>
+      <span class="marquee-item"><span class="marquee-gem">🟣</span> Ceylon Spinel</span>
+      <span class="marquee-item"><span class="marquee-gem">💛</span> Imperial Topaz</span>
+      <span class="marquee-item"><span class="marquee-gem">⚪</span> GIA Certified</span>
+      <span class="marquee-item"><span class="marquee-gem">🏆</span> Est. 1999</span>
+      <span class="marquee-item"><span class="marquee-gem">🌏</span> Bangkok · Colombo · Dubai</span>
+      <span class="marquee-item"><span class="marquee-gem">💎</span> Unheated Blue Sapphires</span>
+      <span class="marquee-item"><span class="marquee-gem">🔴</span> Burma Ruby</span>
+      <span class="marquee-item"><span class="marquee-gem">💚</span> Colombian Emerald</span>
+      <span class="marquee-item"><span class="marquee-gem">🟣</span> Ceylon Spinel</span>
+      <span class="marquee-item"><span class="marquee-gem">💛</span> Imperial Topaz</span>
+      <span class="marquee-item"><span class="marquee-gem">⚪</span> GIA Certified</span>
+      <span class="marquee-item"><span class="marquee-gem">🏆</span> Est. 1999</span>
+      <span class="marquee-item"><span class="marquee-gem">🌏</span> Bangkok · Colombo · Dubai</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge">💎 Exclusively Built for Ruwanpura Gems</div>
+
+  <h1>Your Gem Business,<br/><em>Fully Automated.</em></h1>
+
+  <p class="hero-sub">
+    Inventory, invoicing, CRM, and dealer networks — all operated from WhatsApp. No software to learn. Just text, and it's done.
+  </p>
+
+  <div class="hero-ctas">
+    <a href="#pricing" class="btn-primary">💎 Get Started — $1,000/mo</a>
+    <a href="#demo" class="btn-secondary">See It In Action</a>
+  </div>
+
+  <div class="hero-gem-wrap">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="60,8 100,36 100,84 60,112 20,84 20,36" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.5)" stroke-width="1"/>
+      <polygon points="60,8 80,36 60,36 40,36" fill="rgba(212,175,55,0.15)" stroke="rgba(212,175,55,0.4)" stroke-width="0.5"/>
+      <polygon points="60,36 80,36 100,84 60,112" fill="rgba(212,175,55,0.06)" stroke="rgba(212,175,55,0.3)" stroke-width="0.5"/>
+      <polygon points="60,36 40,36 20,84 60,112" fill="rgba(212,175,55,0.1)" stroke="rgba(212,175,55,0.3)" stroke-width="0.5"/>
+      <polygon points="60,8 100,36 80,36 60,36 40,36 20,36" fill="rgba(212,175,55,0.12)" stroke="rgba(212,175,55,0.5)" stroke-width="0.5"/>
+      <line x1="60" y1="8" x2="60" y2="112" stroke="rgba(212,175,55,0.2)" stroke-width="0.5"/>
+      <line x1="20" y1="84" x2="100" y2="36" stroke="rgba(212,175,55,0.15)" stroke-width="0.5"/>
+      <line x1="100" y1="84" x2="20" y2="36" stroke="rgba(212,175,55,0.15)" stroke-width="0.5"/>
+      <circle cx="60" cy="60" r="16" fill="rgba(212,175,55,0.06)" stroke="rgba(212,175,55,0.3)" stroke-width="0.5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">The Problem</div>
+    <h2 class="section-title">Your gems are world-class.<br/>Your back office <span>shouldn't hold you back.</span></h2>
+    <p class="section-sub">25 years of expertise, mines in Sri Lanka, clients across 5 continents — and still managing it all in spreadsheets and WhatsApp forwards.</p>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <span class="pain-icon">📊</span>
+        <span class="pain-strike">Time Wasted</span>
+        <h3>Inventory in Spreadsheets</h3>
+        <p>Stock lists go stale the moment something sells. You're quoting stones that are already reserved or gone.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">📱</span>
+        <span class="pain-strike">Missed Sales</span>
+        <h3>Manual WhatsApp Queries</h3>
+        <p>Every client asking "show me unheated sapphires under 3ct" takes 10 minutes of digging. At 20 queries a day, that's your whole afternoon.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">🧾</span>
+        <span class="pain-strike">Accounting Chaos</span>
+        <h3>Invoicing in Word & Excel</h3>
+        <p>No payment tracking, no reminders, no overview. You find out about overdue invoices by accident.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">🤝</span>
+        <span class="pain-strike">Revenue Lost</span>
+        <h3>Dealer Distribution by Hand</h3>
+        <p>Forwarding stock lists manually, no branding, no tracking. Dealers can't tell what's available and sales slip through.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">📸</span>
+        <span class="pain-strike">Hours Lost</span>
+        <h3>Photo Management</h3>
+        <p>Same photos sent again and again across WhatsApp threads. No central repository. Lost images cost lost deals.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">📈</span>
+        <span class="pain-strike">Flying Blind</span>
+        <h3>Zero Business Intelligence</h3>
+        <p>No insight into what's moving, what's sitting, who your best clients are, or what to buy at the next mine visit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFI INTRO -->
+<section class="section" style="padding-top:0;">
+  <div class="section-inner">
+    <div class="safi-section" style="max-width:100%;padding:0;">
+      <div class="safi-card">
+        <div class="safi-avatar">💎</div>
+        <div class="safi-name">Safi</div>
+        <div class="safi-title">Your AI Business Intelligence Companion</div>
+        <p class="safi-desc">
+          Safi is your dedicated AI — the name drawn from "sapphire" and meaning <em>pure & clear</em> in Arabic. She lives in WhatsApp and knows your entire inventory, every client, and every order by heart.
+        </p>
+        <div class="safi-capabilities">
+          <div class="safi-cap">
+            <span class="cap-icon">🔍</span>
+            <div>
+              <strong>Natural Language Search</strong>
+              Ask "show me unheated Ceylon sapphires between 2 and 5 carats" — Safi returns results in seconds.
+            </div>
+          </div>
+          <div class="safi-cap">
+            <span class="cap-icon">🧠</span>
+            <div>
+              <strong>Memory & Context</strong>
+              Safi remembers every client's preferences, past purchases, and pricing history.
+            </div>
+          </div>
+          <div class="safi-cap">
+            <span class="cap-icon">⚡</span>
+            <div>
+              <strong>Always On, Always Instant</strong>
+              24/7. No hold times. No searching through old chats.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="safi-text">
+        <h2>Meet <span>Safi.</span><br/>The operating brain behind RuwanpuraX.</h2>
+        <p>While you focus on gems, Safi handles the rest. She runs your inventory, manages your clients, generates invoices, sends stock lists to dealers — and never forgets a thing.</p>
+        <p>She's not a chatbot. She's a full business intelligence system that happens to talk to you through WhatsApp — because that's where your business already lives.</p>
+        <p style="font-size:14px;color:var(--dim);font-style:italic;">"I don't just answer questions. I run the business while you run the deals."<br/>— Safi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:var(--surface);">
+  <div class="section-inner">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Three steps to a<br/><span>fully automated business</span></h2>
+    <p class="section-sub">No new apps. No training. Your team works in WhatsApp — exactly as they do today — and the whole operation runs itself.</p>
+
+    <div class="hiw-grid">
+      <div class="hiw-step">
+        <div class="step-num">01</div>
+        <h3>We Set Everything Up</h3>
+        <p>Our team imports your full inventory, client list, and dealer network during onboarding. One week, zero disruption. You just review and confirm.</p>
+      </div>
+      <div class="hiw-step">
+        <div class="step-num">02</div>
+        <h3>Text Safi in WhatsApp</h3>
+        <p>Your team sends messages exactly like they already do — but now Safi understands, acts, and responds instantly. No new software to install or learn.</p>
+      </div>
+      <div class="hiw-step">
+        <div class="step-num">03</div>
+        <h3>Watch the Dashboard</h3>
+        <p>Every action, every sale, every query flows into a live web dashboard. You always know what's selling, who's buying, and what needs attention.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHONE MOCKUPS -->
+<section class="mockup-section" id="demo">
+  <div class="section-inner">
+    <div class="section-label">Live Demonstration</div>
+    <h2 class="section-title">Watch Safi work<br/><span>in real time</span></h2>
+
+    <div class="mockup-grid">
+      <!-- Phone 1: Inventory Search -->
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="wa-header">
+              <div class="wa-avatar">💎</div>
+              <div>
+                <div class="wa-name">Safi · RuwanpuraX</div>
+                <div class="wa-status">online</div>
+              </div>
+            </div>
+            <div class="wa-messages">
+              <div class="wa-msg user">show me unheated ceylon sapphires between 2-5 carats, blue, GIA certified<span class="wa-time">10:14</span></div>
+              <div class="wa-msg safi">
+                <strong>💎 Safi</strong>
+                Found 4 matching stones:<br/><br/>
+                <b>1.</b> 2.85ct · Unheated · Cornflower Blue<br/>GIA #5001823 · $18,500 · Available<br/><br/>
+                <b>2.</b> 3.41ct · Unheated · Royal Blue<br/>GIA #5002019 · $31,200 · Reserved<br/><br/>
+                <b>3.</b> 4.12ct · Unheated · Vivid Blue<br/>GIA #5002344 · $52,000 · Available<br/><br/>
+                <b>4.</b> 4.78ct · Unheated · Blue<br/>GIA #5002891 · $41,500 · Available
+                <span class="wa-time">10:14</span>
+              </div>
+              <div class="wa-msg user">send photos of 1 and 3 to me<span class="wa-time">10:15</span></div>
+              <div class="wa-msg safi">
+                <strong>💎 Safi</strong>
+                Sending 6 photos for both stones — all angles, in daylight and studio lighting 📸
+                <span class="wa-time">10:15</span>
+              </div>
+              <div class="wa-msg user">reserve stone 3 for Mohammed Al-Rashid<span class="wa-time">10:16</span></div>
+              <div class="wa-msg safi">
+                <strong>💎 Safi</strong>
+                ✅ Reserved. Stone 4.12ct #5002344 is now held for Mohammed Al-Rashid until March 13. Want me to send him a confirmation?
+                <span class="wa-time">10:16</span>
+              </div>
+            </div>
+            <div class="wa-input">
+              <div class="wa-input-box">Message</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mockup-features">
+        <h3>Inventory Search<br/><span>in Plain English</span></h3>
+        <p>Your team texts Safi exactly how they'd text a colleague. No search forms, no dropdown filters. Just natural language — and instant results.</p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="fi-icon">🔍</div>
+            <div class="fi-text">
+              <h4>Natural Language Queries</h4>
+              <p>Search by gem type, treatment, size, colour, certification, price range, or any combination.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon">📸</div>
+            <div class="fi-text">
+              <h4>Instant Photo Retrieval</h4>
+              <p>All stone photos are centrally stored. Safi sends them on demand — no hunting through camera rolls.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon">🔒</div>
+            <div class="fi-text">
+              <h4>Reserve & Block</h4>
+              <p>Mark stones as reserved with a client name and expiry date. Inventory stays accurate across your whole team.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone 2: Invoicing + Dealer -->
+    <div class="mockup-grid" style="margin-top:60px;">
+      <div class="mockup-features">
+        <h3>Invoicing &<br/><span>Dealer Distribution</span></h3>
+        <p>From a single WhatsApp message — Safi raises a professional invoice, sends it, and distributes branded stock lists to your entire dealer network.</p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="fi-icon">🧾</div>
+            <div class="fi-text">
+              <h4>One-Text Invoicing</h4>
+              <p>Say the client, the stone, and the price — Safi generates a professional branded invoice in seconds.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon">📤</div>
+            <div class="fi-text">
+              <h4>Dealer Stock Distribution</h4>
+              <p>Push your latest stock to any dealer — with their name and branding auto-applied. No manual formatting.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="fi-icon">💰</div>
+            <div class="fi-text">
+              <h4>Payment Tracking</h4>
+              <p>Safi tracks outstanding invoices and sends reminders automatically. You'll always know who owes what.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="wa-header">
+              <div class="wa-avatar">💎</div>
+              <div>
+                <div class="wa-name">Safi · RuwanpuraX</div>
+                <div class="wa-status">online</div>
+              </div>
+            </div>
+            <div class="wa-messages">
+              <div class="wa-msg user">invoice Mohammed Al-Rashid for the 4.12ct sapphire at $52,000, 50% deposit<span class="wa-time">11:02</span></div>
+              <div class="wa-msg safi">
+                <strong>💎 Safi</strong>
+                ✅ Invoice #RG-2024-0847 created<br/><br/>
+                Client: Mohammed Al-Rashid (Dubai)<br/>Stone: 4.12ct Ceylon Sapphire<br/>Total: $52,000 USD<br/>Deposit due: $26,000<br/>Balance: $26,000 on delivery<br/><br/>
+                Send to his email? (ahmedjm@gmail.com)
+                <span class="wa-time">11:02</span>
+              </div>
+              <div class="wa-msg user">yes send it<span class="wa-time">11:03</span></div>
+              <div class="wa-msg safi">
+                <strong>💎 Safi</strong>
+                📧 Sent. Invoice delivered to Mohammed.
+                <span class="wa-time">11:03</span>
+              </div>
+              <div class="wa-msg user">send this week's new arrivals to all dealers as a stock list<span class="wa-time">11:10</span></div>
+              <div class="wa-msg safi">
+                <strong>💎 Safi</strong>
+                Sending branded stock lists to 14 dealers now — each list carries their name. 28 new arrivals included 📋✅
+                <span class="wa-time">11:10</span>
+              </div>
+            </div>
+            <div class="wa-input">
+              <div class="wa-input-box">Message</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD INFOGRAPHIC -->
+<section class="dashboard-section">
+  <div class="section-inner">
+    <div class="section-label">Live Dashboard</div>
+    <h2 class="section-title">Every stone. Every client.<br/><span>One screen.</span></h2>
+    <p class="section-sub">Your web dashboard shows everything happening across your business in real time — no spreadsheets, no chasing your team for updates.</p>
+
+    <div class="dash-frame">
+      <div class="dash-topbar">
+        <div class="dash-dots">
+          <div class="dash-dot red"></div>
+          <div class="dash-dot yellow"></div>
+          <div class="dash-dot green"></div>
+        </div>
+        <div class="dash-url">ruwanpurax.com/dashboard</div>
+        <div style="font-size:11px;color:var(--gold);font-family:'JetBrains Mono',monospace;">● LIVE</div>
+      </div>
+
+      <div class="dash-body">
+        <div class="dash-sidebar">
+          <div style="padding:12px 18px 20px;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold);border-bottom:1px solid var(--border);margin-bottom:8px;">
+            💎 RuwanpuraX
+          </div>
+          <div class="dash-nav-item active"><span class="nav-icon">📊</span> Dashboard</div>
+          <div class="dash-nav-item"><span class="nav-icon">💎</span> Inventory</div>
+          <div class="dash-nav-item"><span class="nav-icon">👥</span> CRM</div>
+          <div class="dash-nav-item"><span class="nav-icon">🧾</span> Invoices</div>
+          <div class="dash-nav-item"><span class="nav-icon">🤝</span> Dealers</div>
+          <div class="dash-nav-item"><span class="nav-icon">📸</span> Media</div>
+          <div class="dash-nav-item"><span class="nav-icon">📈</span> Analytics</div>
+        </div>
+
+        <div class="dash-main">
+          <div class="dash-metrics">
+            <div class="dash-metric">
+              <div class="metric-label">Total Inventory</div>
+              <div class="metric-val">847</div>
+              <div class="metric-delta">↑ 23 this week</div>
+            </div>
+            <div class="dash-metric">
+              <div class="metric-label">Revenue MTD</div>
+              <div class="metric-val">$284K</div>
+              <div class="metric-delta">↑ 18% vs last month</div>
+            </div>
+            <div class="dash-metric">
+              <div class="metric-label">Pending Invoices</div>
+              <div class="metric-val">$96K</div>
+              <div class="metric-delta down">7 outstanding</div>
+            </div>
+            <div class="dash-metric">
+              <div class="metric-label">Active Clients</div>
+              <div class="metric-val">214</div>
+              <div class="metric-delta">↑ 8 new this month</div>
+            </div>
+          </div>
+
+          <div class="dash-charts">
+            <div class="dash-chart-card">
+              <h4>Revenue — Last 6 Months</h4>
+              <div class="bar-chart">
+                <div class="bar" style="height:55%"></div>
+                <div class="bar" style="height:70%"></div>
+                <div class="bar" style="height:48%"></div>
+                <div class="bar" style="height:82%"></div>
+                <div class="bar" style="height:64%"></div>
+                <div class="bar" style="height:100%"></div>
+              </div>
+              <div class="bar-labels">
+                <div class="bar-label">OCT</div>
+                <div class="bar-label">NOV</div>
+                <div class="bar-label">DEC</div>
+                <div class="bar-label">JAN</div>
+                <div class="bar-label">FEB</div>
+                <div class="bar-label">MAR</div>
+              </div>
+            </div>
+
+            <div class="dash-chart-card">
+              <h4>Stock by Gem Type</h4>
+              <div class="gem-donut-wrap">
+                <svg width="90" height="90" viewBox="0 0 90 90">
+                  <circle cx="45" cy="45" r="35" fill="none" stroke="#1a1f2e" stroke-width="14"/>
+                  <circle cx="45" cy="45" r="35" fill="none" stroke="#3a7bd5" stroke-width="14" stroke-dasharray="88 132" stroke-dashoffset="0" stroke-linecap="butt"/>
+                  <circle cx="45" cy="45" r="35" fill="none" stroke="#c0392b" stroke-width="14" stroke-dasharray="44 176" stroke-dashoffset="-88" stroke-linecap="butt"/>
+                  <circle cx="45" cy="45" r="35" fill="none" stroke="#22c55e" stroke-width="14" stroke-dasharray="26 194" stroke-dashoffset="-132" stroke-linecap="butt"/>
+                  <circle cx="45" cy="45" r="35" fill="none" stroke="#a855f7" stroke-width="14" stroke-dasharray="62 158" stroke-dashoffset="-158" stroke-linecap="butt"/>
+                  <text x="45" y="49" text-anchor="middle" fill="var(--text)" font-size="10" font-family="JetBrains Mono">847</text>
+                </svg>
+                <div class="gem-legend">
+                  <div class="gem-legend-item"><div class="gem-dot" style="background:#3a7bd5"></div> Sapphire 40%</div>
+                  <div class="gem-legend-item"><div class="gem-dot" style="background:#c0392b"></div> Ruby 20%</div>
+                  <div class="gem-legend-item"><div class="gem-dot" style="background:#22c55e"></div> Emerald 12%</div>
+                  <div class="gem-legend-item"><div class="gem-dot" style="background:#a855f7"></div> Spinel 28%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-table" style="margin-top:16px;">
+            <div class="dash-chart-card">
+              <h4>Recent Inventory Activity</h4>
+              <div class="dash-table-head">
+                <span>Stone</span><span>Weight</span><span>Price</span><span>Status</span>
+              </div>
+              <div class="dash-table-row">
+                <div><span class="stone-badge stone-sapphire">Sapphire</span> · Ceylon Unheated</div>
+                <div>4.12ct</div>
+                <div style="color:var(--gold);font-family:'JetBrains Mono',monospace">$52,000</div>
+                <div><span class="status-badge status-reserved">Reserved</span></div>
+              </div>
+              <div class="dash-table-row">
+                <div><span class="stone-badge stone-ruby">Ruby</span> · Burma No Heat</div>
+                <div>2.20ct</div>
+                <div style="color:var(--gold);font-family:'JetBrains Mono',monospace">$38,400</div>
+                <div><span class="status-badge status-avail">Available</span></div>
+              </div>
+              <div class="dash-table-row">
+                <div><span class="stone-badge stone-emerald">Emerald</span> · Colombian</div>
+                <div>3.70ct</div>
+                <div style="color:var(--gold);font-family:'JetBrains Mono',monospace">$29,000</div>
+                <div><span class="status-badge status-sold">Sold</span></div>
+              </div>
+              <div class="dash-table-row">
+                <div><span class="stone-badge stone-spinel">Spinel</span> · Mahenge Red</div>
+                <div>1.85ct</div>
+                <div style="color:var(--gold);font-family:'JetBrains Mono',monospace">$14,200</div>
+                <div><span class="status-badge status-avail">Available</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFOGRAPHICS -->
+<section class="infographic-section">
+  <div class="section-inner">
+    <div class="section-label">By the Numbers</div>
+    <h2 class="section-title">Built for scale.<br/><span>Designed for gems.</span></h2>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-stat">90%</div>
+        <div class="info-label">Reduction in time spent<br/>answering inventory queries</div>
+      </div>
+      <div class="info-card">
+        <div class="info-stat">3s</div>
+        <div class="info-label">Average response time<br/>for any inventory search</div>
+      </div>
+      <div class="info-card">
+        <div class="info-stat">24/7</div>
+        <div class="info-label">Safi is always on — even<br/>when your team isn't</div>
+      </div>
+      <div class="info-card">
+        <div class="info-stat">∞</div>
+        <div class="info-label">Stones, photos, clients,<br/>and invoices — no limits</div>
+      </div>
+      <div class="info-card">
+        <div class="info-stat">0</div>
+        <div class="info-label">New apps your team<br/>needs to install</div>
+      </div>
+      <div class="info-card">
+        <div class="info-stat">1wk</div>
+        <div class="info-label">From signup to fully<br/>operational system</div>
+      </div>
+    </div>
+
+    <!-- WORKFLOW FLOW -->
+    <div class="flow-section">
+      <div class="flow-title">A single message. The whole business moves.</div>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-icon">💬</div>
+          <div class="flow-step-name">You Text Safi</div>
+          <div class="flow-step-desc">Plain WhatsApp message</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">🧠</div>
+          <div class="flow-step-name">Safi Understands</div>
+          <div class="flow-step-desc">Intent + context parsed</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">⚡</div>
+          <div class="flow-step-name">Action Taken</div>
+          <div class="flow-step-desc">Invoice, search, reserve, send</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">📊</div>
+          <div class="flow-step-name">Dashboard Updated</div>
+          <div class="flow-step-desc">Real-time sync</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="flow-icon">✅</div>
+          <div class="flow-step-name">Done</div>
+          <div class="flow-step-desc">Confirmation sent back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL FEATURES -->
+<section class="features-full">
+  <div class="section-inner">
+    <div class="section-label">Everything Included</div>
+    <h2 class="section-title">Every tool your team needs.<br/><span>One monthly subscription.</span></h2>
+
+    <div class="features-grid">
+      <div class="feat-card">
+        <span class="feat-icon">💎</span>
+        <h3>Inventory Management</h3>
+        <p>Full gem database — weight, colour, treatment, certification, photos, provenance. Searchable in seconds via WhatsApp or dashboard.</p>
+        <span class="feat-pill">Natural Language Search</span>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">👥</span>
+        <h3>Client CRM</h3>
+        <p>Every client's preferences, purchase history, budget ranges, and past communications — all in one place. Safi remembers so you don't have to.</p>
+        <span class="feat-pill">Memory Built-In</span>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🧾</span>
+        <h3>Invoicing</h3>
+        <p>Professional invoices generated by text. Deposit tracking, payment reminders, and a full financial overview — all automatic.</p>
+        <span class="feat-pill">One-Text Invoice</span>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">🤝</span>
+        <h3>Dealer Network</h3>
+        <p>Push branded stock lists to any dealer automatically. Each dealer gets their own branding. Track who's selling what.</p>
+        <span class="feat-pill">Auto-Branded</span>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">📸</span>
+        <h3>Media Management</h3>
+        <p>Central photo library for every stone — all angles, all lighting. Safi sends them on demand, never the wrong file.</p>
+        <span class="feat-pill">Instant Retrieval</span>
+      </div>
+      <div class="feat-card">
+        <span class="feat-icon">📈</span>
+        <h3>Analytics & Reports</h3>
+        <p>Revenue by gem type, client, dealer, and period. See what's selling, what's sitting, and where to focus next mine visit.</p>
+        <span class="feat-pill">Live Dashboard</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-inner">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Simple, transparent.<br/><span>Scales with your team.</span></h2>
+    <p class="section-sub">One platform, one price. No per-feature upsells. No hidden costs.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Setup</div>
+        <div class="price-desc">Everything you need to go live</div>
+        <div class="price-amount">
+          <span class="currency">$</span>
+          <span class="amount">1,000</span>
+        </div>
+        <div class="price-seats">One-time fee · <strong>billed at start</strong></div>
+        <hr class="price-divider" />
+        <div class="price-features">
+          <div class="pf-item"><span class="pf-check">◆</span> Full inventory import</div>
+          <div class="pf-item"><span class="pf-check">◆</span> Client & dealer data migration</div>
+          <div class="pf-item"><span class="pf-check">◆</span> WhatsApp integration</div>
+          <div class="pf-item"><span class="pf-check">◆</span> Team onboarding & training</div>
+          <div class="pf-item"><span class="pf-check">◆</span> Live in 1 week</div>
+        </div>
+        <a href="#contact" class="price-cta outline">Get Started</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-name">RuwanpuraX</div>
+        <div class="price-desc">Full AI operating system</div>
+        <div class="price-amount">
+          <span class="currency">$</span>
+          <span class="amount">1,000</span>
+          <span class="period">/month</span>
+        </div>
+        <div class="price-seats">Includes <strong>10 seats</strong> · $50/seat above 10</div>
+        <hr class="price-divider" />
+        <div class="price-features">
+          <div class="pf-item"><span class="pf-check" style="color:var(--gold)">◆</span> Safi AI — unlimited queries</div>
+          <div class="pf-item"><span class="pf-check" style="color:var(--gold)">◆</span> Full inventory management</div>
+          <div class="pf-item"><span class="pf-check" style="color:var(--gold)">◆</span> Client CRM with memory</div>
+          <div class="pf-item"><span class="pf-check" style="color:var(--gold)">◆</span> Invoice generation & tracking</div>
+          <div class="pf-item"><span class="pf-check" style="color:var(--gold)">◆</span> Dealer stock distribution</div>
+          <div class="pf-item"><span class="pf-check" style="color:var(--gold)">◆</span> Media library (unlimited storage)</div>
+          <div class="pf-item"><span class="pf-check" style="color:var(--gold)">◆</span> Live web dashboard</div>
+          <div class="pf-item"><span class="pf-check" style="color:var(--gold)">◆</span> Analytics & reports</div>
+          <div class="pf-item"><span class="pf-check" style="color:var(--gold)">◆</span> Priority support (WhatsApp)</div>
+        </div>
+        <a href="#contact" class="price-cta gold">Start with Safi →</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-name">Additional Seats</div>
+        <div class="price-desc">Scale your team</div>
+        <div class="price-amount">
+          <span class="currency">$</span>
+          <span class="amount">50</span>
+          <span class="period">/seat/month</span>
+        </div>
+        <div class="price-seats">For every seat <strong>above 10</strong></div>
+        <hr class="price-divider" />
+        <div class="price-features">
+          <div class="pf-item"><span class="pf-check">◆</span> Full Safi access per seat</div>
+          <div class="pf-item"><span class="pf-check">◆</span> Individual WhatsApp login</div>
+          <div class="pf-item"><span class="pf-check">◆</span> Role-based permissions</div>
+          <div class="pf-item"><span class="pf-check">◆</span> Dashboard access</div>
+          <div class="pf-item"><span class="pf-check">◆</span> Add / remove anytime</div>
+        </div>
+        <a href="#contact" class="price-cta outline">Talk to Us</a>
+      </div>
+    </div>
+
+    <p class="setup-note">
+      All plans require a <strong>$1,000 one-time setup fee</strong> to get you fully onboarded and live.
+    </p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <h2>Ready to meet <em>Safi?</em></h2>
+  <p>Join the future of gem business operations. One message to Safi and your whole business runs smoother.</p>
+  <div class="hero-ctas" style="justify-content:center;">
+    <a href="https://wa.me/60123456789?text=Hi%2C%20I%27d%20like%20to%20learn%20more%20about%20RuwanpuraX" class="btn-primary" target="_blank">💬 Message Us on WhatsApp</a>
+    <a href="mailto:hello@metastart.in" class="btn-secondary">Send Us an Email</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">💎 RuwanpuraX</div>
+  <p>© 2026 Ruwanpura Gems. Powered by Friday AI by Metastart.</p>
+  <div class="powered">Built by <span>Metastart</span> · Powered by Friday AI</div>
+</footer>
+
+</body>
+</html>
